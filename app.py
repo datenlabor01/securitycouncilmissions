@@ -6,7 +6,7 @@ from reports_dashboard import render_reports_dashboard
 def render_explainer_sidebar():
 
     # Put button toward the right
-    _, explainer_col = st.columns([8, 1.5])
+    _, explainer_col = st.columns([8, 3])
 
     with explainer_col:
 
