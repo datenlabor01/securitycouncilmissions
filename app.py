@@ -13,35 +13,34 @@ def render_explainer_sidebar():
         with st.popover("ⓘ How it works", use_container_width=True):
 
                         st.markdown("### How does the analysis work?")
-
-            st.write(
+                        st.write(
                 "The dashboard uses AI to transform information contained in "
                 "Security Council mission documents into structured data for analysis by summarizing, categorizing and extracting information."
             )
 
-            st.write(
+                        st.write(
                 "For the analysis, the original text is retained where relevant, while the AI identifies "
                 "and classifies analytical attributes such as themes, actors, "
                 "activities, geographic scope and policy implications."
             )
 
-            st.caption("📄 SOURCE DOCUMENT  →  🤖 AI-IDENTIFIED INFORMATION")
+                        st.caption("📄 SOURCE DOCUMENT  →  🤖 AI-IDENTIFIED INFORMATION")
 
-            st.divider()
+                        st.divider()
 
             # -----------------------------------------
             # ANALYTICAL RECORD
             # -----------------------------------------
 
-            st.markdown("#### Example 1: Extracting an Analytical Record mentioned in the Mission documentation")
+                        st.markdown("#### Example 1: Extracting an Analytical Record mentioned in the Mission documentation")
 
-            st.info(
+                        st.info(
                 """📄 **ORIGINAL TEXT FROM DOCUMENT**
 
 *“The Deputy Special Envoy noted that 14 years of conflict had left deep institutional scars, widespread destruction of infrastructure and unresolved housing and property issues, while the humanitarian situation remained dire with diminishing funding for essential programmes.”*"""
             )
 
-            st.success(
+                        st.success(
                 """🤖 **AI-IDENTIFIED INFORMATION**
 
 **Record type:** Situation Assessment
@@ -63,49 +62,49 @@ def render_explainer_sidebar():
 **Policy implication:** Requires sustained humanitarian assistance and funding shift toward early recovery."""
             )
 
-            st.divider()
+                        st.divider()
 
             # -----------------------------------------
             # ACTIVITY
             # -----------------------------------------
 
-            st.markdown("#### Example 2: Extracting an Activity the Mission undertook")
+                        st.markdown("#### Example 2: Extracting an Activity the Mission undertook")
 
-            st.info(
+                        st.info(
                 """📄 **INFORMATION FROM DOCUMENT**
 
 *Briefing on Syrian political and security situations by Deputy Special Envoy Najat Rochdi and UNDSS.*"""
             )
 
-            st.success(
+                        st.success(
                 """🤖 **AI IDENTIFIED**
 
 **Activity type:** Briefing"""
             )
 
-            st.divider()
+                        st.divider()
 
             # -----------------------------------------
             # ACTOR
             # -----------------------------------------
 
-            st.markdown("#### Example 3: Extracting Actors the Mission interacted with")
+                        st.markdown("#### Example 3: Extracting Actors the Mission interacted with")
 
-            st.info(
+                        st.info(
                 """📄 **INFORMATION FROM DOCUMENT**
 
 *Najat Rochdi, Deputy Special Envoy of the Secretary-General for Syria*"""
             )
 
-            st.success(
+                        st.success(
                 """🤖 **AI IDENTIFIED**
 
 **Actor category:** UN Secretariat / Special Envoy"""
             )
 
-            st.divider()
+                        st.divider()
 
-            st.warning(
+                        st.warning(
                 "AI-generated classifications and analytical fields are "
                 "structured analytical outputs. They should not be understood "
                 "as quotations or official positions contained in the source documents."
