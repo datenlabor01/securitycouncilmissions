@@ -12,237 +12,102 @@ def render_explainer_sidebar():
 
         with st.popover("ⓘ How it works", use_container_width=True):
 
-            st.markdown("### How does the analysis work?")
+                        st.markdown("### How does the analysis work?")
 
-            st.markdown(
-                """
-                The dashboard uses AI to transform information contained in
-                Security Council mission documents into structured data for analysis.
-
-                Original text is retained where relevant, while the AI identifies
-                and classifies analytical attributes such as themes, actors,
-                activities, geographic scope and policy implications.
-
-                **Blue = source document** &nbsp;&nbsp; **Teal = AI-identified information**
-                """,
-                unsafe_allow_html=True,
+            st.write(
+                "The dashboard uses AI to transform information contained in "
+                "Security Council mission documents into structured data for analysis by summarizing, categorizing and extracting information."
             )
 
-            # -------------------------------------------------
-            # RECORD EXAMPLE
-            # -------------------------------------------------
-
-            st.markdown("#### Example: Analytical record")
-
-            st.markdown(
-                """
-                <div style="
-                    background:#f1f6fb;
-                    border-left:4px solid #3b82f6;
-                    border-radius:6px;
-                    padding:14px 16px;
-                    margin-bottom:10px;
-                ">
-                    <div style="
-                        color:#2563eb;
-                        font-size:11px;
-                        font-weight:700;
-                        text-transform:uppercase;
-                        letter-spacing:0.7px;
-                        margin-bottom:7px;
-                    ">
-                        📄 ORIGINAL TEXT FROM DOCUMENT
-                    </div>
-
-                    <div style="
-                        color:#334155;
-                        font-size:13px;
-                        line-height:1.55;
-                        font-style:italic;
-                    ">
-                        “The Deputy Special Envoy noted that 14 years of conflict
-                        had left deep institutional scars, widespread destruction
-                        of infrastructure and unresolved housing and property issues,
-                        while the humanitarian situation remained dire with diminishing
-                        funding for essential programmes.”
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
+            st.write(
+                "For the analysis, the original text is retained where relevant, while the AI identifies "
+                "and classifies analytical attributes such as themes, actors, "
+                "activities, geographic scope and policy implications."
             )
 
-            st.markdown(
-                """
-                <div style="
-                    background:#edf8f7;
-                    border-left:4px solid #0f8b8d;
-                    border-radius:6px;
-                    padding:14px 16px;
-                    margin-bottom:18px;
-                    font-size:13px;
-                    line-height:1.6;
-                    color:#334155;
-                ">
-                    <div style="
-                        color:#0f7c7e;
-                        font-size:11px;
-                        font-weight:700;
-                        text-transform:uppercase;
-                        letter-spacing:0.7px;
-                        margin-bottom:8px;
-                    ">
-                        ✦ AI-IDENTIFIED INFORMATION
-                    </div>
+            st.caption("📄 SOURCE DOCUMENT  →  🤖 AI-IDENTIFIED INFORMATION")
 
-                    <b>Record type:</b> Situation Assessment<br>
-                    <b>Primary theme:</b> Humanitarian Issues<br>
-                    <b>Secondary themes:</b> Political Process; Security / Stability<br>
-                    <b>Geographic scope:</b> Syrian Arab Republic<br>
-                    <b>Actor:</b> Deputy Special Envoy of the Secretary-General for Syria<br>
-                    <b>Level of concern:</b> High<br>
-                    <b>Action orientation:</b> Assessment<br><br>
+            st.divider()
 
-                    <b>Political signal:</b><br>
-                    Highlights urgent national needs and fragile recovery state in Syria.<br><br>
+            # -----------------------------------------
+            # ANALYTICAL RECORD
+            # -----------------------------------------
 
-                    <b>Policy implication:</b><br>
-                    Requires sustained humanitarian assistance and funding shift
-                    toward early recovery.
-                </div>
-                """,
-                unsafe_allow_html=True,
+            st.markdown("#### Example 1: Extracting an Analytical Record mentioned in the Mission documentation")
+
+            st.info(
+                """📄 **ORIGINAL TEXT FROM DOCUMENT**
+
+*“The Deputy Special Envoy noted that 14 years of conflict had left deep institutional scars, widespread destruction of infrastructure and unresolved housing and property issues, while the humanitarian situation remained dire with diminishing funding for essential programmes.”*"""
             )
 
-            # -------------------------------------------------
-            # ACTIVITY EXAMPLE
-            # -------------------------------------------------
+            st.success(
+                """🤖 **AI-IDENTIFIED INFORMATION**
 
-            st.markdown("#### Example: Activity")
+**Record type:** Situation Assessment
 
-            st.markdown(
-                """
-                <div style="
-                    background:#f1f6fb;
-                    border-left:4px solid #3b82f6;
-                    border-radius:6px;
-                    padding:14px 16px;
-                    margin-bottom:10px;
-                ">
-                    <div style="
-                        color:#2563eb;
-                        font-size:11px;
-                        font-weight:700;
-                        margin-bottom:7px;
-                    ">
-                        📄 FROM DOCUMENT
-                    </div>
+**Primary theme:** Humanitarian Issues
 
-                    <div style="
-                        color:#334155;
-                        font-size:13px;
-                        line-height:1.55;
-                        font-style:italic;
-                    ">
-                        Briefing on Syrian political and security situations by
-                        Deputy Special Envoy Najat Rochdi and UNDSS.
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
+**Secondary themes:** Political Process; Security / Stability
+
+**Geographic scope:** Syrian Arab Republic
+
+**Actor:** Deputy Special Envoy of the Secretary-General for Syria
+
+**Level of concern:** High
+
+**Action orientation:** Assessment
+
+**Political signal:** Highlights urgent national needs and fragile recovery state in Syria.
+
+**Policy implication:** Requires sustained humanitarian assistance and funding shift toward early recovery."""
             )
 
-            st.markdown(
-                """
-                <div style="
-                    background:#edf8f7;
-                    border-left:4px solid #0f8b8d;
-                    border-radius:6px;
-                    padding:14px 16px;
-                    margin-bottom:18px;
-                    font-size:13px;
-                    color:#334155;
-                ">
-                    <div style="
-                        color:#0f7c7e;
-                        font-size:11px;
-                        font-weight:700;
-                        margin-bottom:7px;
-                    ">
-                        ✦ AI IDENTIFIED
-                    </div>
+            st.divider()
 
-                    <b>Activity type:</b> Briefing
-                </div>
-                """,
-                unsafe_allow_html=True,
+            # -----------------------------------------
+            # ACTIVITY
+            # -----------------------------------------
+
+            st.markdown("#### Example 2: Extracting an Activity the Mission undertook")
+
+            st.info(
+                """📄 **INFORMATION FROM DOCUMENT**
+
+*Briefing on Syrian political and security situations by Deputy Special Envoy Najat Rochdi and UNDSS.*"""
             )
 
-            # -------------------------------------------------
-            # ACTOR EXAMPLE
-            # -------------------------------------------------
+            st.success(
+                """🤖 **AI IDENTIFIED**
 
-            st.markdown("#### Example: Actor")
-
-            st.markdown(
-                """
-                <div style="
-                    background:#f1f6fb;
-                    border-left:4px solid #3b82f6;
-                    border-radius:6px;
-                    padding:14px 16px;
-                    margin-bottom:10px;
-                ">
-                    <div style="
-                        color:#2563eb;
-                        font-size:11px;
-                        font-weight:700;
-                        margin-bottom:7px;
-                    ">
-                        📄 FROM DOCUMENT
-                    </div>
-
-                    <div style="
-                        color:#334155;
-                        font-size:13px;
-                        font-style:italic;
-                    ">
-                        Najat Rochdi, Deputy Special Envoy of the
-                        Secretary-General for Syria
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
+**Activity type:** Briefing"""
             )
 
-            st.markdown(
-                """
-                <div style="
-                    background:#edf8f7;
-                    border-left:4px solid #0f8b8d;
-                    border-radius:6px;
-                    padding:14px 16px;
-                    margin-bottom:18px;
-                    font-size:13px;
-                    color:#334155;
-                ">
-                    <div style="
-                        color:#0f7c7e;
-                        font-size:11px;
-                        font-weight:700;
-                        margin-bottom:7px;
-                    ">
-                        ✦ AI IDENTIFIED
-                    </div>
+            st.divider()
 
-                    <b>Actor category:</b> UN Secretariat / Special Envoy
-                </div>
-                """,
-                unsafe_allow_html=True,
+            # -----------------------------------------
+            # ACTOR
+            # -----------------------------------------
+
+            st.markdown("#### Example 3: Extracting Actors the Mission interacted with")
+
+            st.info(
+                """📄 **INFORMATION FROM DOCUMENT**
+
+*Najat Rochdi, Deputy Special Envoy of the Secretary-General for Syria*"""
             )
+
+            st.success(
+                """🤖 **AI IDENTIFIED**
+
+**Actor category:** UN Secretariat / Special Envoy"""
+            )
+
+            st.divider()
 
             st.warning(
                 "AI-generated classifications and analytical fields are "
-                "structured analytical outputs and should not be understood "
+                "structured analytical outputs. They should not be understood "
                 "as quotations or official positions contained in the source documents."
             )
 
