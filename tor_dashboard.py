@@ -160,6 +160,18 @@ def render_tor_dashboard():
         key="tor_region_filter"
     )
 
+    year_min = int(df["Year"].dropna().min())
+    year_max = int(df["Year"].dropna().max())
+
+    selected_years = st.sidebar.slider(
+        "Time period",
+        min_value=year_min,
+        max_value=year_max,
+        value=(year_min, year_max),
+        step=1,
+        key="tor_year_filter"
+    )
+
     if selected_countries:
         country_filtered_df = df[
             df["Countries"].apply(
@@ -178,6 +190,12 @@ def render_tor_dashboard():
                 lambda x: any(r in x for r in selected_regions)
             )
         ]
+
+    country_filtered_df = country_filtered_df[
+    country_filtered_df["Year"].between(
+        selected_years[0],
+        selected_years[1])
+    ]
 
     dynamic_theme_options = sorted(
         country_filtered_df["Primary Theme"].dropna().unique()
