@@ -1823,10 +1823,48 @@ def apply_report_filters(missions_df, records_df, activities_df, actors_df):
     action_options = ["All"] + sorted(records_df["action_orientation"].dropna().unique().tolist())
     selected_action = st.sidebar.selectbox("Action Orientation", action_options, key="report_action_filter")
 
+    valid_years = missions_df["year"].dropna().astype(int)
+
+    if not valid_years.empty:
+        year_min = int(valid_years.min())
+        year_max = int(valid_years.max())
+        selected_years = st.sidebar.slider(
+        "Time Period",
+        min_value=year_min,
+        max_value=year_max,
+        value=(year_min, year_max),
+        step=1,
+        key="report_year_filter"
+        )
+    else:
+        selected_years = None
+
     filtered_records = records_df.copy()
     filtered_missions = missions_df.copy()
     filtered_activities = activities_df.copy()
     filtered_actors = actors_df.copy()
+
+    if selected_years:
+        filtered_missions = filtered_missions[
+            filtered_missions["year"].between(
+                selected_years[0],
+                selected_years[1]
+            )
+        ]
+
+        year_symbols = filtered_missions["document_symbol"].dropna().unique()
+
+        filtered_records = filtered_records[
+        filtered_records["document_symbol"].isin(year_symbols)
+        ]
+
+        filtered_activities = filtered_activities[
+            filtered_activities["document_symbol"].isin(year_symbols)
+        ]
+
+        filtered_actors = filtered_actors[
+            filtered_actors["document_symbol"].isin(year_symbols)
+        ]
 
     if selected_mission != "All":
         filtered_records = filtered_records[filtered_records["document_symbol"] == selected_mission]
